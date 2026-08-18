@@ -1,0 +1,245 @@
+:root {
+    --sidebar-w: 250px;
+    --sidebar-bg: #11161d;
+    --sidebar-bg-2: #0b0f14;
+    --accent: #2f6bff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #1f2733;
+    background:
+        radial-gradient(1200px 600px at 100% -10%, rgba(47, 107, 255, .06), transparent 60%),
+        radial-gradient(900px 500px at -10% 110%, rgba(16, 185, 129, .05), transparent 55%),
+        #f5f7fa;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* Konten BOLEH mengecil → tidak pernah mendorong sidebar */
+.d-flex>.flex-grow-1 {
+    min-width: 0;
+}
+
+/* ===================== SIDEBAR (desktop: sticky, lebar KUNCI MATI) ===================== */
+.sidebar {
+    flex: 0 0 var(--sidebar-w);
+    /* tidak grow, tidak shrink */
+    width: var(--sidebar-w);
+    min-width: var(--sidebar-w);
+    /* lapis 2 */
+    max-width: var(--sidebar-w);
+    /* lapis 3 → mustahil menyusut */
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* scroll diatur di .sidebar-menu */
+    background: linear-gradient(180deg, var(--sidebar-bg), var(--sidebar-bg-2));
+    border-right: 1px solid rgba(255, 255, 255, .06);
+    box-shadow: 6px 0 24px rgba(8, 12, 20, .18);
+    z-index: 1040;
+}
+
+@media (min-width: 768px) {
+    .sidebar {
+        position: sticky;
+        top: 0;
+        align-self: flex-start;
+    }
+}
+
+.sidebar-brand {
+    background: rgba(255, 255, 255, .03);
+}
+
+.sidebar-menu {
+    flex: 1 1 auto;
+    overflow-y: auto;
+}
+
+/* Item menu + micro-interaction (TANPA transform → tidak overflow) */
+.sidebar .nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .62rem .9rem;
+    margin: .12rem .35rem;
+    border-radius: .6rem;
+    color: #c7d0db;
+    transition: background-color .18s ease, color .18s ease;
+}
+
+.sidebar .nav-link i {
+    font-size: 1.05rem;
+    width: 1.2rem;
+    text-align: center;
+}
+
+.sidebar .nav-link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 0;
+    border-radius: 3px;
+    background: var(--accent);
+    transition: height .2s ease;
+}
+
+.sidebar .nav-link:hover {
+    background: rgba(255, 255, 255, .07);
+    color: #fff;
+}
+
+.sidebar .nav-link:hover::before {
+    height: 60%;
+}
+
+.sidebar .nav-link.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+    /* inset → tidak bocor keluar */
+}
+
+.sidebar .nav-link.active::before {
+    height: 70%;
+    background: #fff;
+}
+
+.sidebar .nav-link.link-danger {
+    color: #ff8a8a;
+}
+
+.sidebar .nav-link.link-danger:hover {
+    background: rgba(255, 107, 107, .12);
+    color: #ffd0d0;
+}
+
+.sidebar-menu::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, .14);
+    border-radius: 8px;
+}
+
+/* ===================== SIDEBAR MOBILE (slide-in buatan sendiri) ===================== */
+@media (max-width: 767.98px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        transform: translateX(-100%);
+        transition: transform .25s ease;
+    }
+
+    body.sidebar-open .sidebar {
+        transform: translateX(0);
+        box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .45);
+        /* backdrop tanpa elemen tambahan */
+    }
+}
+
+/* ===================== KARTU / TABEL / TOMBOL ===================== */
+.card {
+    border: none;
+    border-radius: .85rem;
+    transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.table th {
+    font-weight: 600;
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #64748b;
+}
+
+.table-hover tbody tr {
+    transition: background-color .15s ease;
+}
+
+.badge {
+    font-weight: 500;
+    padding: .42em .8em;
+}
+
+.btn {
+    border-radius: .55rem;
+}
+
+/* ===================== MOTION ===================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.fade-in {
+    animation: fadeInUp .45s ease both;
+}
+
+.lift {
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 .6rem 1.4rem rgba(15, 23, 42, .14) !important;
+}
+
+.page-head h2 {
+    letter-spacing: -.5px;
+}
+
+.empty-state {
+    padding: 1.5rem 1rem;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    color: #cbd5e1;
+    display: block;
+}
+
+.empty-state h5 {
+    color: #475569;
+}
+
+/* ===================== CETAK ===================== */
+@media print {
+
+    .no-print,
+    .sidebar,
+    nav.navbar,
+    footer,
+    .btn {
+        display: none !important;
+    }
+
+    .print-area {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    body {
+        background: #fff !important;
+    }
+}

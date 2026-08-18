@@ -1,0 +1,13 @@
+# Cegah eksekusi PHP di folder upload
+<FilesMatch "\.(php|phtml|php3|php4|php5|php7|phps)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# Hanya izinkan file tertentu
+<FilesMatch "\.(jpg|jpeg|png|gif|pdf)$">
+    Allow from all
+</FilesMatch>
+
+Options -ExecCGI
+RemoveHandler .php .phtml .php3 .php4 .php5
