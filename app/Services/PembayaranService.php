@@ -84,7 +84,10 @@ class PembayaranService
             ],
         ];
 
-        if (!$this->validate($validationRule)) {
+        $validation = \Config\Services::validation();
+        $validation->setRules($validationRule);
+        
+        if (!$validation->withRequest(service('request'))->run()) {
             return null;
         }
 
@@ -98,12 +101,5 @@ class PembayaranService
         $file->move($uploadPath, $fileName);
 
         return $fileName;
-    }
-
-    private function validate(array $rules): bool
-    {
-        $validation = \Config\Services::validation();
-        $validation->setRules($rules);
-        return $validation->withRequest(service('request'))->run();
     }
 }
